@@ -2,44 +2,71 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Metro Nexus — Charcoal & Emerald global theme */
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     @apply bg-slate-950 text-slate-100 antialiased;
+    font-family: Inter, system-ui, sans-serif;
+  }
+
+  ::selection {
+    @apply bg-brand-500/30 text-emerald-50;
   }
 }
 
 @layer components {
   .glass {
-    @apply bg-slate-900/60 backdrop-blur-xl border border-slate-800/80;
+    @apply border border-slate-700/80 bg-slate-900/75 backdrop-blur-xl;
   }
+
   .btn-primary {
-    @apply inline-flex items-center justify-center rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 focus:ring-offset-slate-950 disabled:opacity-50;
+    @apply inline-flex items-center justify-center rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-semibold text-slate-950 transition duration-200 hover:-translate-y-0.5 hover:bg-brand-400 hover:shadow-glow focus:outline-none focus:ring-2 focus:ring-brand-400 focus:ring-offset-2 focus:ring-offset-slate-950 disabled:cursor-not-allowed disabled:opacity-50;
   }
+
   .btn-secondary {
-    @apply inline-flex items-center justify-center rounded-lg border border-slate-700 bg-slate-800/50 px-4 py-2.5 text-sm font-semibold text-slate-200 transition hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-600;
+    @apply inline-flex items-center justify-center rounded-lg border border-slate-700 bg-slate-800/70 px-4 py-2.5 text-sm font-semibold text-slate-200 transition duration-200 hover:border-brand-700 hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500;
   }
+
   .btn-danger {
     @apply inline-flex items-center justify-center rounded-lg bg-red-600/90 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-red-500;
   }
+
   .input-field {
-    @apply w-full rounded-lg border border-slate-700 bg-slate-900/80 px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500;
+    @apply w-full rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 transition focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500;
   }
+
   .card {
-    @apply rounded-xl border border-slate-800 bg-slate-900/50 p-6 shadow-card;
+    @apply rounded-xl border border-slate-800 bg-slate-900/80 p-6 shadow-card transition duration-200;
   }
+
   .stat-card {
-    @apply rounded-xl border border-slate-800 bg-gradient-to-br from-slate-900 to-slate-900/50 p-5;
+    @apply rounded-xl border border-slate-800 bg-gradient-to-br from-slate-900 to-slate-900/70 p-5;
   }
+}
+
+:focus-visible {
+  outline: 2px solid #10b981;
+  outline-offset: 3px;
 }
 
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
+
 ::-webkit-scrollbar-track {
-  background: #0f172a;
+  background: #111714;
 }
+
 ::-webkit-scrollbar-thumb {
-  background: #334155;
-  border-radius: 4px;
+  background: #405648;
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #10b981;
 }
