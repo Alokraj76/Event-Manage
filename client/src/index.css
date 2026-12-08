@@ -2,60 +2,159 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Metro Nexus — Charcoal & Emerald global theme */
+/* Metro Nexus — polished charcoal + emerald design system */
 @layer base {
+  :root {
+    color-scheme: dark;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    --surface: #111714;
+    --surface-raised: #19231d;
+    --surface-border: rgba(156, 175, 162, 0.16);
+    --accent: #10b981;
+    --accent-soft: rgba(16, 185, 129, 0.12);
+  }
+
   html {
     scroll-behavior: smooth;
+    scrollbar-gutter: stable;
   }
 
   body {
     @apply bg-slate-950 text-slate-100 antialiased;
-    font-family: Inter, system-ui, sans-serif;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    min-width: 320px;
+    background-image:
+      radial-gradient(ellipse at 15% 0%, rgba(16, 185, 129, 0.055), transparent 34rem),
+      radial-gradient(ellipse at 100% 100%, rgba(6, 95, 70, 0.06), transparent 38rem);
+  }
+
+  button, input, textarea, select {
+    font: inherit;
+  }
+
+  button, a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a {
+    text-decoration: none;
   }
 
   ::selection {
     @apply bg-brand-500/30 text-emerald-50;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 }
 
 @layer components {
   .glass {
     @apply border border-slate-700/80 bg-slate-900/75 backdrop-blur-xl;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.16);
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-semibold text-slate-950 transition duration-200 hover:-translate-y-0.5 hover:bg-brand-400 hover:shadow-glow focus:outline-none focus:ring-2 focus:ring-brand-400 focus:ring-offset-2 focus:ring-offset-slate-950 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand-500 px-4 py-2.5 text-sm font-semibold text-slate-950 transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-400 hover:shadow-glow focus:outline-none focus:ring-2 focus:ring-brand-400 focus:ring-offset-2 focus:ring-offset-slate-950 disabled:pointer-events-none disabled:opacity-50;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center rounded-lg border border-slate-700 bg-slate-800/70 px-4 py-2.5 text-sm font-semibold text-slate-200 transition duration-200 hover:border-brand-700 hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-800/70 px-4 py-2.5 text-sm font-semibold text-slate-200 transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-600/70 hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500 disabled:pointer-events-none disabled:opacity-50;
   }
 
   .btn-danger {
-    @apply inline-flex items-center justify-center rounded-lg bg-red-600/90 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-red-500;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-red-500/20 bg-red-600/90 px-4 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-red-500 focus:outline-none focus:ring-2 focus:ring-red-400 disabled:pointer-events-none disabled:opacity-50;
   }
 
   .input-field {
-    @apply w-full rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 transition focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500;
+    @apply w-full rounded-xl border border-slate-700/90 bg-slate-900/90 px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 transition-all duration-200 focus:border-brand-500 focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500/15 disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .card {
-    @apply rounded-xl border border-slate-800 bg-slate-900/80 p-6 shadow-card transition duration-200;
+    @apply rounded-2xl border border-slate-800/90 bg-slate-900/75 p-6 transition-all duration-200;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14);
+  }
+
+  .card:hover {
+    border-color: rgba(16, 185, 129, 0.24);
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.2);
   }
 
   .stat-card {
-    @apply rounded-xl border border-slate-800 bg-gradient-to-br from-slate-900 to-slate-900/70 p-5;
+    @apply relative overflow-hidden rounded-2xl border border-slate-800/90 bg-gradient-to-br from-slate-900 via-slate-900 to-slate-900/70 p-5 transition-all duration-200;
+  }
+
+  .stat-card::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(52, 211, 153, 0.35), transparent);
+    pointer-events: none;
+  }
+
+  .stat-card:hover {
+    @apply -translate-y-1 border-brand-700/60;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.2);
+  }
+
+  select {
+    @apply cursor-pointer;
+  }
+
+  select option {
+    background: #19231d;
+    color: #eef4ef;
+  }
+
+  input[type="checkbox"], input[type="radio"] {
+    accent-color: #10b981;
+  }
+
+  table {
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  th {
+    @apply text-xs font-semibold uppercase tracking-wider text-slate-400;
+  }
+
+  td {
+    @apply text-sm text-slate-300;
+  }
+
+  tbody tr {
+    transition: background-color 160ms ease;
+  }
+
+  tbody tr:hover {
+    background: rgba(16, 185, 129, 0.045);
+  }
+
+  hr {
+    border-color: var(--surface-border);
   }
 }
 
 :focus-visible {
-  outline: 2px solid #10b981;
+  outline: 2px solid #34d399;
   outline-offset: 3px;
 }
 
+:disabled {
+  cursor: not-allowed;
+}
+
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
 }
 
 ::-webkit-scrollbar-track {
@@ -64,9 +163,29 @@
 
 ::-webkit-scrollbar-thumb {
   background: #405648;
-  border-radius: 8px;
+  border: 2px solid #111714;
+  border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
   background: #10b981;
+}
+
+@media (max-width: 640px) {
+  .card {
+    @apply rounded-xl p-4;
+  }
+
+  main {
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
