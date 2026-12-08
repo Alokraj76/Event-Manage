@@ -1,6 +1,6 @@
 # Metro Nexus Festival OS
 
-AI-Based Dynamic Event Scheduling and Conflict Resolution System for Large-Scale Festivals — built with the MERN stack.
+AI-Based Dynamic Event Scheduling and Conflict Resolution System for Large-Scale Festivals — built with the MERN stack.<br/>
 Live : https://event-manage-client.onrender.com
 
 ## Features
