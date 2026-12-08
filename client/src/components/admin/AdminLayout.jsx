@@ -53,7 +53,7 @@ export default function AdminLayout() {
             <Link to="/admin/ai-scheduling" className="btn-secondary text-xs">AI Scheduler</Link>
           </div>
         </header>
-        <main className="flex-1 overflow-auto p-4 lg:p-8">
+        <main className="route-content flex-1 overflow-auto p-4 lg:p-8">
           <Outlet />
         </main>
       </div>

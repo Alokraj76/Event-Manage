@@ -32,14 +32,15 @@ export default function AdminDashboard() {
         }
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-6">
-        <StatCard label="Total Events" value={stats.totalEvents} icon="🎭" color="brand" trend="All festival events" />
-        <StatCard label="Venues" value={stats.totalVenues} icon="🏛️" color="cyan" />
-        <StatCard label="Participants" value={stats.totalParticipants} icon="👥" color="emerald" trend={`${stats.approvedRegistrations} approved`} />
-        <StatCard label="Resources" value={stats.totalResources} icon="📦" color="amber" />
-        <StatCard label="Open Conflicts" value={stats.openConflicts} icon="⚠️" color="rose" trend={stats.openConflicts > 0 ? 'Needs attention' : 'All clear'} />
-        <StatCard label="Registrations" value={stats.approvedRegistrations} icon="🎫" color="brand" />
-      </div>
+        
+<div className="motion-stagger grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-6">
+  <StatCard label="Total Events" value={stats.totalEvents} icon="🎭" color="brand" trend="All festival events" />
+  <StatCard label="Venues" value={stats.totalVenues} icon="🏛️" color="cyan" />
+  <StatCard label="Participants" value={stats.totalParticipants} icon="👥" color="emerald" trend={`${stats.approvedRegistrations} approved`} />
+  <StatCard label="Resources" value={stats.totalResources} icon="📦" color="amber" />
+  <StatCard label="Open Conflicts" value={stats.openConflicts} icon="⚠️" color="rose" trend={stats.openConflicts > 0 ? 'Needs attention' : 'All clear'} />
+  <StatCard label="Registrations" value={stats.approvedRegistrations} icon="🎫" color="brand" />
+</div>
 
       <div className="grid gap-6 xl:grid-cols-3">
         <div className="card xl:col-span-2">

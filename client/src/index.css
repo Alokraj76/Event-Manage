@@ -189,3 +189,162 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* =====================================
+   METRO NEXUS — FUTURISTIC ANIMATIONS
+===================================== */
+
+/* Smooth page entrance */
+@keyframes metro-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.route-content > * {
+  animation: metro-page-enter 0.45s ease-out both;
+}
+
+/* Soft animated ambient glow */
+@keyframes metro-glow {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.08);
+  }
+}
+
+.metro-ambient {
+  position: fixed;
+  width: 320px;
+  height: 320px;
+  top: 10%;
+  right: -150px;
+  border-radius: 50%;
+  background: rgba(16, 185, 129, 0.08);
+  filter: blur(90px);
+  pointer-events: none;
+  z-index: 0;
+  animation: metro-glow 8s ease-in-out infinite;
+}
+
+/* Card hover enhancement */
+.card,
+.stat-card {
+  transition:
+    transform 250ms ease,
+    border-color 250ms ease,
+    box-shadow 250ms ease;
+}
+
+.card:hover,
+.stat-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(16, 185, 129, 0.4);
+  box-shadow: 0 12px 35px rgba(16, 185, 129, 0.09);
+}
+
+/* Button glow */
+.btn-primary:hover {
+  box-shadow:
+    0 0 12px rgba(16, 185, 129, 0.25),
+    0 0 28px rgba(16, 185, 129, 0.12);
+}
+
+/* Subtle animated border highlight */
+.metro-border {
+  position: relative;
+  overflow: hidden;
+}
+
+.metro-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(16, 185, 129, 0.55),
+    transparent
+  );
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 250ms ease;
+}
+
+.metro-border:hover::before {
+  opacity: 1;
+}
+
+/* Respect accessibility preferences */
+@media (prefers-reduced-motion: reduce) {
+  .route-content > *,
+  .metro-ambient {
+    animation: none !important;
+  }
+
+  .card,
+  .stat-card,
+  .btn-primary {
+    transition: none !important;
+  }
+}
+
+/* Custom cursor follower */
+.metro-cursor-dot,
+.metro-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 99999;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+.metro-cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  background: #34d399;
+  box-shadow: 0 0 12px rgba(52, 211, 153, 0.8);
+}
+
+.metro-cursor-ring {
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  transition:
+    width 180ms ease,
+    height 180ms ease,
+    margin 180ms ease;
+}
+
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .metro-cursor-dot,
+  .metro-cursor-ring {
+    display: none;
+  }
+}
+
+.motion-stagger > * {
+  animation: metro-page-enter 0.5s ease-out both;
+}
+
+.motion-stagger > *:nth-child(1) { animation-delay: 60ms; }
+.motion-stagger > *:nth-child(2) { animation-delay: 120ms; }
+.motion-stagger > *:nth-child(3) { animation-delay: 180ms; }
+.motion-stagger > *:nth-child(4) { animation-delay: 240ms; }
+.motion-stagger > *:nth-child(5) { animation-delay: 300ms; }
+.motion-stagger > *:nth-child(6) { animation-delay: 360ms; }

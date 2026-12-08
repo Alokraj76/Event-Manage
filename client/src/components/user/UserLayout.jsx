@@ -74,7 +74,7 @@ export default function UserLayout() {
           </div>
         </header>
 
-        <main className="flex-1 overflow-auto p-4 lg:p-8">
+        <main className="route-content flex-1 overflow-auto p-4 lg:p-8">
           <Outlet context={{ refreshUnread: () => notificationAPI.list().then(({ data }) => setUnreadCount(data.filter((n) => !n.isRead).length)) }} />
         </main>
       </div>
