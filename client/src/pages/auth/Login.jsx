@@ -72,10 +72,6 @@ export default function Login() {
               Register
             </Link>
           </p>
-          <div className="rounded-lg bg-slate-800/50 p-3 text-xs text-slate-500">
-            <p>Demo Admin: admin@metronexus.com / admin123</p>
-            <p>Demo User: sarah@example.com / user123</p>
-          </div>
         </form>
       </div>
     </div>
