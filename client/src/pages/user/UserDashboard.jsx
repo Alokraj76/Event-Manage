@@ -304,18 +304,11 @@ export default function UserDashboard() {
         </div>
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {recommendedEvents.map((ev) => (
-            <div key={ev._id} className="space-y-2">
-              <Link
-                to={`/user/events/${ev._id}`}
-                aria-label={`View ${ev.title}`}
-                className="block overflow-hidden rounded-xl"
-              >
-                <EventPoster event={ev} className="h-40 w-full" />
-              </Link>
-              <EventCard event={ev} compact />
-            </div>
-          ))}
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {recommendedEvents.map((ev) => (
+              <EventCard key={ev._id} event={ev} compact />
+            ))}
+          </div>
 
           {!recommendedEvents.length && (
             <p className="text-sm text-slate-500">
@@ -340,18 +333,11 @@ export default function UserDashboard() {
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {personalSchedule.map((ev) => (
-              <div key={ev._id} className="space-y-2">
-                <Link
-                  to={`/user/events/${ev._id}`}
-                  aria-label={`View ${ev.title}`}
-                  className="block overflow-hidden rounded-xl"
-                >
-                  <EventPoster event={ev} className="h-40 w-full" />
-                </Link>
-                <EventCard event={ev} compact />
-              </div>
-            ))}
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {personalSchedule.map((ev) => (
+                <EventCard key={ev._id} event={ev} compact />
+              ))}
+            </div>
           </div>
         </div>
       )}
