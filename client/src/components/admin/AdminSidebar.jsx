@@ -62,7 +62,10 @@ export default function AdminSidebar({ open, onClose }) {
         }`}
       >
         <Link to="/" aria-label="Orbit home" className="flex h-16 items-center border-b border-slate-800 px-5">
-          <BrandLogo size="sidebar" descriptor="Admin Console" />
+          <BrandLogo
+              size="sidebar"
+              descriptor="Event Intelligence"
+            />
         </Link>
 
         <nav className="flex-1 overflow-y-auto p-3">

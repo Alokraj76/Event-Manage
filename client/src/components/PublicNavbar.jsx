@@ -8,22 +8,19 @@ export default function PublicNavbar() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-slate-800/50 bg-slate-950/80 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4">
-<<<<<<< HEAD
-        <Link to="/" aria-label="Orbit home" className="flex items-center">
-          <BrandLogo size="navbar" descriptor="Event Intelligence" showBadge />
-=======
-        <Link to="/" className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-sm font-bold shadow-glow">
-            MN
-          </div>
-          <div>
-            <span className="font-display text-xl text-white">Metro Nexus</span>
-            <span className="ml-2 hidden rounded-full bg-brand-500/20 px-2 py-0.5 text-xs text-brand-300 sm:inline">
-              Festival OS
-            </span>
-          </div>
->>>>>>> parent of 38b6b7e (project name update)
+
+        <Link
+          to="/"
+          aria-label="Orbit home"
+          className="flex items-center"
+        >
+          <BrandLogo
+            size="navbar"
+            descriptor="Event Intelligence"
+            showBadge
+          />
         </Link>
+
         <nav className="hidden items-center gap-8 md:flex">
           <a href="#features" className="text-sm text-slate-400 transition hover:text-white">
             Features

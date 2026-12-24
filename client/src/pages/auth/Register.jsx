@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
@@ -6,7 +7,15 @@ import BrandLogo from '../../components/BrandLogo';
 export default function Register() {
   const { register } = useAuth();
   const navigate = useNavigate();
-  const [form, setForm] = useState({ name: '', email: '', password: '', phone: '', interests: '' });
+
+  const [form, setForm] = useState({
+    name: '',
+    email: '',
+    password: '',
+    phone: '',
+    interests: '',
+  });
+
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -14,11 +23,16 @@ export default function Register() {
     e.preventDefault();
     setError('');
     setLoading(true);
+
     try {
       const user = await register({
         ...form,
-        interests: form.interests.split(',').map((s) => s.trim()).filter(Boolean),
+        interests: form.interests
+          .split(',')
+          .map((s) => s.trim())
+          .filter(Boolean),
       });
+
       navigate(user.role === 'admin' ? '/admin' : '/user');
     } catch (err) {
       setError(err.response?.data?.message || 'Registration failed');
@@ -30,43 +44,145 @@ export default function Register() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-slate-950 px-4 py-12">
       <div className="relative w-full max-w-md">
+
+        {/* Orbit Branding */}
         <div className="mb-8 text-center">
-          <Link to="/" aria-label="Orbit home" className="inline-flex items-center justify-center">
-            <BrandLogo size="auth" descriptor="Event Intelligence" showBadge />
+          <Link
+            to="/"
+            aria-label="Orbit home"
+            className="inline-flex items-center justify-center"
+          >
+            <BrandLogo
+              size="auth"
+              descriptor="Event Intelligence"
+              showBadge
+            />
           </Link>
-          <h1 className="mt-4 font-display text-3xl text-white">Join the festival</h1>
-          <p className="mt-2 text-sm text-slate-400">Create your account to register for events</p>
+
+          <h1 className="mt-4 font-display text-3xl text-white">
+            Join Orbit
+          </h1>
+
+          <p className="mt-2 text-sm text-slate-400">
+            Create your account and explore events with intelligence
+          </p>
         </div>
+
+        {/* Registration Form */}
         <form onSubmit={handleSubmit} className="card space-y-4">
-          {error && <div className="rounded-lg bg-red-500/10 px-4 py-3 text-sm text-red-400">{error}</div>}
+
+          {error && (
+            <div className="rounded-lg bg-red-500/10 px-4 py-3 text-sm text-red-400">
+              {error}
+            </div>
+          )}
+
           <div>
-            <label className="mb-1.5 block text-sm text-slate-400">Full Name</label>
-            <input className="input-field" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required />
+            <label className="mb-1.5 block text-sm text-slate-400">
+              Full Name
+            </label>
+
+            <input
+              type="text"
+              className="input-field"
+              placeholder="Enter your full name"
+              value={form.name}
+              onChange={(e) =>
+                setForm({ ...form, name: e.target.value })
+              }
+              required
+            />
           </div>
+
           <div>
-            <label className="mb-1.5 block text-sm text-slate-400">Email</label>
-            <input type="email" className="input-field" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} required />
+            <label className="mb-1.5 block text-sm text-slate-400">
+              Email
+            </label>
+
+            <input
+              type="email"
+              className="input-field"
+              placeholder="Enter your email"
+              value={form.email}
+              onChange={(e) =>
+                setForm({ ...form, email: e.target.value })
+              }
+              required
+            />
           </div>
+
           <div>
-            <label className="mb-1.5 block text-sm text-slate-400">Password</label>
-            <input type="password" className="input-field" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} minLength={6} required />
+            <label className="mb-1.5 block text-sm text-slate-400">
+              Password
+            </label>
+
+            <input
+              type="password"
+              className="input-field"
+              placeholder="Create a password"
+              value={form.password}
+              onChange={(e) =>
+                setForm({ ...form, password: e.target.value })
+              }
+              minLength={6}
+              required
+            />
           </div>
+
           <div>
-            <label className="mb-1.5 block text-sm text-slate-400">Phone (optional)</label>
-            <input className="input-field" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
+            <label className="mb-1.5 block text-sm text-slate-400">
+              Phone (optional)
+            </label>
+
+            <input
+              type="tel"
+              className="input-field"
+              placeholder="Enter your phone number"
+              value={form.phone}
+              onChange={(e) =>
+                setForm({ ...form, phone: e.target.value })
+              }
+            />
           </div>
+
           <div>
-            <label className="mb-1.5 block text-sm text-slate-400">Interests (comma separated)</label>
-            <input className="input-field" placeholder="Music, Dance, Food" value={form.interests} onChange={(e) => setForm({ ...form, interests: e.target.value })} />
+            <label className="mb-1.5 block text-sm text-slate-400">
+              Interests (comma separated)
+            </label>
+
+            <input
+              type="text"
+              className="input-field"
+              placeholder="Music, Dance, Food"
+              value={form.interests}
+              onChange={(e) =>
+                setForm({ ...form, interests: e.target.value })
+              }
+            />
           </div>
-          <button type="submit" disabled={loading} className="btn-primary w-full py-3">
+
+          <button
+            type="submit"
+            disabled={loading}
+            className="btn-primary w-full py-3"
+          >
             {loading ? 'Creating account...' : 'Create Account'}
           </button>
+
           <p className="text-center text-sm text-slate-500">
             Already have an account?{' '}
-            <Link to="/login" className="text-brand-400 hover:text-brand-300">Sign In</Link>
+            <Link
+              to="/login"
+              className="text-brand-400 hover:text-brand-300"
+            >
+              Sign In
+            </Link>
           </p>
         </form>
+
+        <p className="mt-6 text-center text-xs text-slate-600">
+          © {new Date().getFullYear()} Orbit · Event Intelligence
+        </p>
       </div>
     </div>
   );
