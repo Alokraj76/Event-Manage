@@ -18,7 +18,7 @@ const getImageUrl = (poster) => {
     return poster;
   }
 
-  return `${API_ORIGIN}${poster}`;
+  return `${API_ORIGIN}${poster.startsWith('/') ? '' : '/'}${poster}`;
 };
 
 function EventPoster({ event, className = '' }) {
@@ -28,7 +28,7 @@ function EventPoster({ event, className = '' }) {
         <img
           src={getImageUrl(event.poster)}
           alt={`${event.title} poster`}
-          className="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
+          className="h-full w-full object-cover"
           loading="lazy"
         />
       ) : (
@@ -284,8 +284,9 @@ export default function UserDashboard() {
         </div>
       </div>
 
-      <div>
-        <div className="mb-5 flex items-center justify-between">
+      {/* Recommended Events */}
+      <div className="w-full min-w-0">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 className="text-lg font-semibold text-white">
               Recommended For You
@@ -303,27 +304,27 @@ export default function UserDashboard() {
           </Link>
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {recommendedEvents.length > 0 ? (
+          <div className="grid w-full grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {recommendedEvents.map((ev) => (
               <EventCard key={ev._id} event={ev} compact />
             ))}
           </div>
-
-          {!recommendedEvents.length && (
-            <p className="text-sm text-slate-500">
-              No recommendations available right now.
-            </p>
-          )}
-        </div>
+        ) : (
+          <p className="text-sm text-slate-500">
+            No recommendations available right now.
+          </p>
+        )}
       </div>
 
+      {/* Personal Schedule */}
       {personalSchedule.length > 0 && (
-        <div>
-          <div className="mb-5 flex items-center justify-between">
+        <div className="w-full min-w-0">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
             <h3 className="text-lg font-semibold text-white">
               Personal Schedule Preview
             </h3>
+
             <Link
               to="/user/personal-schedule"
               className="text-sm text-brand-400"
@@ -332,12 +333,10 @@ export default function UserDashboard() {
             </Link>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {personalSchedule.map((ev) => (
-                <EventCard key={ev._id} event={ev} compact />
-              ))}
-            </div>
+          <div className="grid w-full grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {personalSchedule.map((ev) => (
+              <EventCard key={ev._id} event={ev} compact />
+            ))}
           </div>
         </div>
       )}
