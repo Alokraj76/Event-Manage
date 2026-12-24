@@ -42,24 +42,6 @@ npm run dev
 - **Frontend**: http://localhost:5173
 - **Backend API**: http://localhost:5000
 
-## Demo Credentials
-
-| Role  | Email                  | Password  |
-|-------|------------------------|-----------|
-| Admin | admin@metronexus.com   | admin123  |
-| User  | sarah@example.com      | user123   |
-
-## Seed Data
-
-The seed script creates:
-- 1 admin + 7 users
-- 8 event categories (Music, Dance, Drama, Technical, Sports, Food, Cultural, Art)
-- 8 brands/sponsors
-- 8 venues
-- 8 resources
-- 8 staff members
-- 8 festival events
-- Sample registrations, conflicts, notifications, feedback
 
 ## Gemini Configuration
 
