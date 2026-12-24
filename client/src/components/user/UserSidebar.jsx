@@ -1,5 +1,6 @@
 import { Link, NavLink } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import BrandLogo from '../BrandLogo';
 
 const navItems = [
   { to: '/user', label: 'Dashboard', icon: '📊', end: true },
@@ -8,10 +9,10 @@ const navItems = [
   { to: '/user/personal-schedule', label: 'Personal Schedule', icon: '📋' },
   { to: '/user/schedule', label: 'Festival Schedule', icon: '📅' },
   { to: '/user/recommendations', label: 'AI Recommendations', icon: '✨' },
+  { to: '/user/ai-studio', label: 'AI Studio', icon: '🤖' },
   { to: '/user/feedback', label: 'My Feedback', icon: '💬' },
   { to: '/user/notifications', label: 'Notifications', icon: '🔔' },
   { to: '/user/profile', label: 'Profile & Settings', icon: '⚙️' },
-  { to: '/user/ai-studio', label: 'AI Studio', icon: '🤖' },
 ];
 
 export default function UserSidebar({ open, onClose, unreadCount = 0 }) {
@@ -25,15 +26,9 @@ export default function UserSidebar({ open, onClose, unreadCount = 0 }) {
           open ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        <div className="flex h-16 items-center gap-3 border-b border-slate-800 px-5">
-          <Link to="/" className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-sm font-bold shadow-glow">
-              MN
-            </div>
-            <div>
-              <p className="text-sm font-semibold text-white">Metro Nexus</p>
-              <p className="text-xs text-slate-500">Participant Portal</p>
-            </div>
+        <div className="flex h-16 items-center border-b border-slate-800 px-5">
+          <Link to="/" aria-label="Orbit home" className="flex items-center">
+            <BrandLogo size="sidebar" descriptor="Participant Portal" />
           </Link>
         </div>
 

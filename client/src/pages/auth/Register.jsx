@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import BrandLogo from '../../components/BrandLogo';
 
 export default function Register() {
   const { register } = useAuth();
@@ -30,8 +31,8 @@ export default function Register() {
     <div className="flex min-h-screen items-center justify-center bg-slate-950 px-4 py-12">
       <div className="relative w-full max-w-md">
         <div className="mb-8 text-center">
-          <Link to="/" className="inline-flex items-center gap-2">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-600 font-bold">MN</div>
+          <Link to="/" aria-label="Orbit home" className="inline-flex items-center justify-center">
+            <BrandLogo size="auth" descriptor="Event Intelligence" showBadge />
           </Link>
           <h1 className="mt-4 font-display text-3xl text-white">Join the festival</h1>
           <p className="mt-2 text-sm text-slate-400">Create your account to register for events</p>

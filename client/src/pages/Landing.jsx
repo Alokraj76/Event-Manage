@@ -46,8 +46,7 @@ export default function Landing() {
             </span>
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg text-slate-400">
-            {settings?.festivalName || 'Metro Nexus Festival'} — intelligent event scheduling, real-time conflict
-            resolution, and personalized attendee journeys powered by OpenAI.
+            Orbit brings intelligent event scheduling, real-time conflict resolution, and personalized attendee journeys together in one platform.
           </p>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
             <Link to="/register" className="btn-primary px-8 py-3 text-base">
@@ -76,7 +75,7 @@ export default function Landing() {
       <section id="features" className="border-t border-slate-800 bg-slate-900/30 py-24">
         <div className="mx-auto max-w-7xl px-4">
           <div className="text-center">
-            <h2 className="font-display text-4xl text-white">Enterprise-Grade Event Intelligence</h2>
+            <h2 className="font-display text-4xl text-white">Event Intelligence for Every Festival</h2>
             <p className="mt-4 text-slate-400">Everything you need to manage large-scale festivals</p>
           </div>
           <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -194,7 +193,7 @@ Schedule confidence: 94%`}
       </section>
 
       <footer className="border-t border-slate-800 py-8 text-center text-sm text-slate-500">
-        © 2026 Orbit Event Intelligence. AI-Based Dynamic Event Scheduling System.
+        © 2026 Orbit · Event Intelligence. All rights reserved.
       </footer>
     </div>
   );

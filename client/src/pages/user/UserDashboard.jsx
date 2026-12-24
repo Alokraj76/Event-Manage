@@ -25,7 +25,7 @@ export default function UserDashboard() {
     <div className="space-y-8">
       <PageHeader
         title={`Welcome back, ${user?.name?.split(' ')[0] || 'Guest'}`}
-        subtitle={`${festival?.name || 'Metro Nexus Festival'} — your personalized festival hub`}
+        subtitle={`${festival?.name || 'Orbit Festival'} — your personalized festival hub`}
         actions={
           <>
             <Link to="/user/events" className="btn-primary">Browse Events</Link>

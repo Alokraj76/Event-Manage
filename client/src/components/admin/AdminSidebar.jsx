@@ -1,5 +1,6 @@
 import { Link, NavLink } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import BrandLogo from '../BrandLogo';
 
 const navGroups = [
   {
@@ -14,8 +15,6 @@ const navGroups = [
       { to: '/admin/venues', label: 'Venues', icon: '🏛️' },
       { to: '/admin/resources', label: 'Resources', icon: '📦' },
       { to: '/admin/staff', label: 'Staff', icon: '👥' },
-      { to: '/admin/ai-insights', label: 'AI Feedback Insights', icon: '🧠' },
-      { to: '/admin/feedback', label: 'Feedback', icon: '💬' },
     ],
   },
   {
@@ -38,6 +37,7 @@ const navGroups = [
     items: [
       { to: '/admin/notifications', label: 'Notifications', icon: '🔔' },
       { to: '/admin/feedback', label: 'Feedback', icon: '💬' },
+      { to: '/admin/ai-insights', label: 'AI Feedback Insights', icon: '🧠' },
     ],
   },
   {
@@ -61,15 +61,9 @@ export default function AdminSidebar({ open, onClose }) {
           open ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        <div className="flex h-16 items-center gap-3 border-b border-slate-800 px-5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-sm font-bold shadow-glow">
-            MN
-          </div>
-          <div>
-            <p className="text-sm font-semibold text-white">Metro Nexus</p>
-            <p className="text-xs text-slate-500">Admin Console</p>
-          </div>
-        </div>
+        <Link to="/" aria-label="Orbit home" className="flex h-16 items-center border-b border-slate-800 px-5">
+          <BrandLogo size="sidebar" descriptor="Admin Console" />
+        </Link>
 
         <nav className="flex-1 overflow-y-auto p-3">
           {navGroups.map((group) => (

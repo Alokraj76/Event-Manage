@@ -18,8 +18,8 @@ const pageTitles = {
   '/admin/notifications': 'Notifications',
   '/admin/reports': 'Reports & Analytics',
   '/admin/feedback': 'Feedback Management',
-  '/admin/settings': 'System Settings',
   '/admin/ai-insights': 'AI Feedback Intelligence',
+  '/admin/settings': 'System Settings',
 };
 
 export default function AdminLayout() {
@@ -42,7 +42,7 @@ export default function AdminLayout() {
         <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b border-slate-800 bg-slate-950/90 px-4 backdrop-blur lg:px-8">
           <button type="button" onClick={() => setSidebarOpen(true)} className="rounded-lg p-2 text-slate-400 hover:bg-slate-800 lg:hidden" aria-label="Open menu">☰</button>
           <div className="flex-1">
-            <p className="text-xs font-medium uppercase tracking-wider text-brand-400">Festival Management Console</p>
+            <p className="text-xs font-medium uppercase tracking-wider text-brand-400">ORBIT · EVENT INTELLIGENCE</p>
             <h1 className="text-lg font-semibold text-white">{title}</h1>
           </div>
           <div className="hidden items-center gap-3 sm:flex">
@@ -54,7 +54,7 @@ export default function AdminLayout() {
             <Link to="/admin/ai-scheduling" className="btn-secondary text-xs">AI Scheduler</Link>
           </div>
         </header>
-        <main className="route-content flex-1 overflow-auto p-4 lg:p-8">
+        <main className="flex-1 overflow-auto p-4 lg:p-8">
           <Outlet />
         </main>
       </div>

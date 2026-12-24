@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import BrandLogo from '../../components/BrandLogo';
 
 export default function Login() {
   const { login } = useAuth();
@@ -28,8 +29,8 @@ export default function Login() {
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-brand-900/20 via-slate-950 to-slate-950" />
       <div className="relative w-full max-w-md">
         <div className="mb-8 text-center">
-          <Link to="/" className="inline-flex items-center gap-2">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-600 font-bold">MN</div>
+          <Link to="/" aria-label="Orbit home" className="inline-flex items-center justify-center">
+            <BrandLogo size="auth" descriptor="Event Intelligence" showBadge />
           </Link>
           <h1 className="mt-4 font-display text-3xl text-white">Welcome back</h1>
           <p className="mt-2 text-sm text-slate-400">Sign in to your festival account</p>
@@ -72,6 +73,10 @@ export default function Login() {
               Register
             </Link>
           </p>
+          <div className="rounded-lg bg-slate-800/50 p-3 text-xs text-slate-500">
+            <p>Demo Admin: admin@metronexus.com / admin123</p>
+            <p>Demo User: sarah@example.com / user123</p>
+          </div>
         </form>
       </div>
     </div>

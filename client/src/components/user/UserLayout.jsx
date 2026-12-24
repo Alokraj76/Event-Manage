@@ -11,10 +11,10 @@ const pageTitles = {
   '/user/personal-schedule': 'Personal Schedule',
   '/user/schedule': 'Festival Schedule',
   '/user/recommendations': 'AI Recommendations',
+  '/user/ai-studio': 'AI Studio',
   '/user/feedback': 'My Feedback',
   '/user/notifications': 'Notifications',
   '/user/profile': 'Profile & Settings',
-  '/user/ai-studio': 'AI Studio',
 };
 
 export default function UserLayout() {
@@ -50,7 +50,7 @@ export default function UserLayout() {
           </button>
 
           <div className="flex-1">
-            <p className="text-xs font-medium uppercase tracking-wider text-brand-400">Participant Portal</p>
+            <p className="text-xs font-medium uppercase tracking-wider text-brand-400">ORBIT · EVENT INTELLIGENCE</p>
             <h1 className="text-lg font-semibold text-white">{title}</h1>
           </div>
 
@@ -75,7 +75,7 @@ export default function UserLayout() {
           </div>
         </header>
 
-        <main className="route-content flex-1 overflow-auto p-4 lg:p-8">
+        <main className="flex-1 overflow-auto p-4 lg:p-8">
           <Outlet context={{ refreshUnread: () => notificationAPI.list().then(({ data }) => setUnreadCount(data.filter((n) => !n.isRead).length)) }} />
         </main>
       </div>
