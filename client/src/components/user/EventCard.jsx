@@ -31,13 +31,13 @@ export default function EventCard({ event, actions, compact = false }) {
 
   return (
     <div
-      className={`group overflow-hidden rounded-xl border border-slate-800 bg-slate-900/50 transition hover:border-brand-500/30 hover:shadow-glow ${
+      className={`group w-full min-w-0 overflow-hidden rounded-xl border border-slate-800 bg-slate-900/50 transition hover:border-brand-500/30 hover:shadow-glow ${
         compact ? '' : 'flex flex-col'
       }`}
     >
       <div
-        className={`relative overflow-hidden bg-gradient-to-br from-brand-900/30 via-slate-800 to-slate-900 ${
-          compact ? 'h-36' : 'aspect-[16/10]'
+        className={`relative w-full overflow-hidden bg-gradient-to-br from-brand-900/30 via-slate-800 to-slate-900 ${
+          compact ? 'h-40' : 'aspect-[16/10]'
         }`}
       >
         {event.poster ? (
@@ -64,10 +64,10 @@ export default function EventCard({ event, actions, compact = false }) {
         </div>
       </div>
 
-      <div className={`flex flex-1 flex-col p-5 ${compact ? 'p-4' : ''}`}>
+      <div className={`flex min-w-0 flex-1 flex-col p-5 ${compact ? 'p-4' : ''}`}>
         <Link
           to={`/user/events/${event._id}`}
-          className={`font-semibold text-white transition hover:text-brand-300 ${
+          className={`break-words font-semibold text-white transition hover:text-brand-300 ${
             compact ? 'text-base' : 'text-lg'
           }`}
         >
@@ -81,20 +81,16 @@ export default function EventCard({ event, actions, compact = false }) {
         )}
 
         <div className="mt-4 space-y-2 text-xs text-slate-500">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <span>📅 {formatDate(event.date)}</span>
             <span>🕐 {event.startTime} – {event.endTime}</span>
           </div>
 
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <span>📍 {event.venue?.name || 'TBD'}</span>
 
             {seatsLeft !== null && (
-              <span
-                className={
-                  seatsLeft < 20 ? 'text-amber-400' : 'text-slate-500'
-                }
-              >
+              <span className={seatsLeft < 20 ? 'text-amber-400' : 'text-slate-500'}>
                 {seatsLeft} seats left
               </span>
             )}
