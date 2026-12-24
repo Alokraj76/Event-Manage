@@ -8,6 +8,7 @@ router.get('/', ctrl.getConflicts);
 router.get('/summary', ctrl.getConflictsByType);
 router.post('/detect', ctrl.detectConflicts);
 router.get('/:id/ai-suggestion', ctrl.getAISuggestion);
+router.patch('/:id/auto-resolve', ctrl.autoResolveConflict); // NEW: apply validated fix
 router.patch('/:id/resolve', ctrl.resolveConflict);
 
 export default router;

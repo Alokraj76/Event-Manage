@@ -135,6 +135,7 @@ export const conflictAPI = {
   detect: () => api.post('/conflicts/detect'),
   resolve: (id, data) => api.patch(`/conflicts/${id}/resolve`, data),
   aiSuggestion: (id) => api.get(`/conflicts/${id}/ai-suggestion`),
+  autoResolve: (id) => api.patch(`/conflicts/${id}/auto-resolve`),
 };
 
 export const aiAPI = {
