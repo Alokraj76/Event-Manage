@@ -148,60 +148,23 @@ export default function UserDashboard() {
       )}
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-6">
-        <StatCard
-          label="Registrations"
-          value={stats.registeredCount ?? 0}
-          icon="🎫"
-          trend={`${stats.approvedCount ?? 0} approved`}
-        />
-        <StatCard
-          label="Pending Approval"
-          value={stats.pendingCount ?? 0}
-          icon="⏳"
-          color="amber"
-        />
-        <StatCard
-          label="Personal Plan"
-          value={stats.personalScheduleCount ?? 0}
-          icon="📋"
-          color="cyan"
-        />
-        <StatCard
-          label="Unread Alerts"
-          value={stats.unreadNotifications ?? 0}
-          icon="🔔"
-          color="rose"
-        />
-        <StatCard
-          label="My Reviews"
-          value={stats.feedbackCount ?? 0}
-          icon="💬"
-          color="emerald"
-        />
-        <StatCard
-          label="Upcoming"
-          value={upcomingRegistered.length}
-          icon="📅"
-          color="brand"
-        />
+        <StatCard label="Registrations" value={stats.registeredCount ?? 0} icon="🎫" trend={`${stats.approvedCount ?? 0} approved`} />
+        <StatCard label="Pending Approval" value={stats.pendingCount ?? 0} icon="⏳" color="amber" />
+        <StatCard label="Personal Plan" value={stats.personalScheduleCount ?? 0} icon="📋" color="cyan" />
+        <StatCard label="Unread Alerts" value={stats.unreadNotifications ?? 0} icon="🔔" color="rose" />
+        <StatCard label="My Reviews" value={stats.feedbackCount ?? 0} icon="💬" color="emerald" />
+        <StatCard label="Upcoming" value={upcomingRegistered.length} icon="📅" color="brand" />
       </div>
 
       <div className="grid gap-6 xl:grid-cols-3">
         <div className="card xl:col-span-2">
           <div className="mb-5 flex items-center justify-between">
             <div>
-              <h3 className="font-semibold text-white">
-                Upcoming Registered Events
-              </h3>
-              <p className="text-xs text-slate-500">
-                Events you've signed up for
-              </p>
+              <h3 className="font-semibold text-white">Upcoming Registered Events</h3>
+              <p className="text-xs text-slate-500">Events you've signed up for</p>
             </div>
 
-            <Link
-              to="/user/registrations"
-              className="text-sm text-brand-400 hover:text-brand-300"
-            >
+            <Link to="/user/registrations" className="text-sm text-brand-400 hover:text-brand-300">
               Manage →
             </Link>
           </div>
@@ -214,21 +177,14 @@ export default function UserDashboard() {
                   to={`/user/events/${ev._id}`}
                   className="flex items-center gap-4 rounded-xl border border-slate-800 bg-slate-800/30 p-3 transition hover:border-brand-500/30"
                 >
-                  <EventPoster
-                    event={ev}
-                    className="h-16 w-20 shrink-0"
-                  />
+                  <EventPoster event={ev} className="h-16 w-20 shrink-0" />
 
                   <div className="min-w-0 flex-1">
-                    <p className="truncate font-medium text-white">
-                      {ev.title}
-                    </p>
+                    <p className="truncate font-medium text-white">{ev.title}</p>
                     <p className="mt-1 text-xs text-slate-500">
                       {ev.startTime} – {ev.endTime} · {ev.venue?.name || 'Venue TBD'}
                     </p>
-                    <p className="mt-1 text-xs text-brand-300">
-                      {formatDate(ev.date)}
-                    </p>
+                    <p className="mt-1 text-xs text-brand-300">{formatDate(ev.date)}</p>
                   </div>
 
                   <Badge>{ev.category?.name || 'Event'}</Badge>
@@ -247,13 +203,8 @@ export default function UserDashboard() {
 
         <div className="card">
           <div className="mb-5 flex items-center justify-between">
-            <h3 className="font-semibold text-white">
-              Recent Notifications
-            </h3>
-            <Link
-              to="/user/notifications"
-              className="text-sm text-brand-400"
-            >
+            <h3 className="font-semibold text-white">Recent Notifications</h3>
+            <Link to="/user/notifications" className="text-sm text-brand-400">
               View all
             </Link>
           </div>
@@ -269,43 +220,34 @@ export default function UserDashboard() {
                 }`}
               >
                 <p className="text-sm font-medium text-white">{n.title}</p>
-                <p className="mt-1 line-clamp-2 text-xs text-slate-500">
-                  {n.message}
-                </p>
+                <p className="mt-1 line-clamp-2 text-xs text-slate-500">{n.message}</p>
               </div>
             ))}
 
             {!notifications.length && (
-              <p className="text-sm text-slate-500">
-                No notifications yet
-              </p>
+              <p className="text-sm text-slate-500">No notifications yet</p>
             )}
           </div>
         </div>
       </div>
 
-      {/* Recommended Events */}
-      <div className="w-full min-w-0">
+      {/* Recommended For You */}
+      <section className="w-full min-w-0">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 className="text-lg font-semibold text-white">
-              Recommended For You
-            </h3>
+            <h3 className="text-lg font-semibold text-white">Recommended For You</h3>
             <p className="text-sm text-slate-500">
               Based on your interests and featured events
             </p>
           </div>
 
-          <Link
-            to="/user/recommendations"
-            className="text-sm text-brand-400"
-          >
+          <Link to="/user/recommendations" className="text-sm text-brand-400">
             See AI recommendations →
           </Link>
         </div>
 
         {recommendedEvents.length > 0 ? (
-          <div className="grid w-full grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {recommendedEvents.map((ev) => (
               <EventCard key={ev._id} event={ev} compact />
             ))}
@@ -315,30 +257,27 @@ export default function UserDashboard() {
             No recommendations available right now.
           </p>
         )}
-      </div>
+      </section>
 
       {/* Personal Schedule */}
       {personalSchedule.length > 0 && (
-        <div className="w-full min-w-0">
+        <section className="w-full min-w-0">
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
             <h3 className="text-lg font-semibold text-white">
               Personal Schedule Preview
             </h3>
 
-            <Link
-              to="/user/personal-schedule"
-              className="text-sm text-brand-400"
-            >
+            <Link to="/user/personal-schedule" className="text-sm text-brand-400">
               Open planner →
             </Link>
           </div>
 
-          <div className="grid w-full grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {personalSchedule.map((ev) => (
               <EventCard key={ev._id} event={ev} compact />
             ))}
           </div>
-        </div>
+        </section>
       )}
     </div>
   );
