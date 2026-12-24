@@ -26,15 +26,15 @@ export const detectAllConflicts = (events) => {
       const b = events[j];
       if (!sameDay(a.date, b.date)) continue;
 
-      if (timesOverlap(a.startTime, a.endTime, b.startTime, b.endTime)) {
-        conflicts.push({
-          type: 'timing',
-          severity: 'high',
-          events: [a._id, b._id],
-          description: `Time clash: "${a.title}" and "${b.title}" overlap on ${new Date(a.date).toDateString()}`,
-          aiSuggestion: `Reschedule "${a.priority < b.priority ? a.title : b.title}" to an alternative slot or adjust start/end times.`,
-        });
-      }
+      // if (timesOverlap(a.startTime, a.endTime, b.startTime, b.endTime)) {
+      //   conflicts.push({
+      //     type: 'timing',
+      //     severity: 'high',
+      //     events: [a._id, b._id],
+      //     description: `Time clash: "${a.title}" and "${b.title}" overlap on ${new Date(a.date).toDateString()}`,
+      //     aiSuggestion: `Reschedule "${a.priority < b.priority ? a.title : b.title}" to an alternative slot or adjust start/end times.`,
+      //   });
+      // }
 
       if (
         a.venue &&
