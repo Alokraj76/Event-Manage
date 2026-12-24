@@ -14,7 +14,7 @@ export default function PublicNavbar() {
           <div>
             <span className="font-display text-xl text-white">Metro Nexus</span>
             <span className="ml-2 hidden rounded-full bg-brand-500/20 px-2 py-0.5 text-xs text-brand-300 sm:inline">
-              Festival OS
+              Event Intelligence
             </span>
           </div>
         </Link>

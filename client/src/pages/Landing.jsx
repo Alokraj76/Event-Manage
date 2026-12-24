@@ -76,7 +76,7 @@ export default function Landing() {
       <section id="features" className="border-t border-slate-800 bg-slate-900/30 py-24">
         <div className="mx-auto max-w-7xl px-4">
           <div className="text-center">
-            <h2 className="font-display text-4xl text-white">Enterprise-Grade Festival OS</h2>
+            <h2 className="font-display text-4xl text-white">Enterprise-Grade Event Intelligence</h2>
             <p className="mt-4 text-slate-400">Everything you need to manage large-scale festivals</p>
           </div>
           <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -194,7 +194,7 @@ Schedule confidence: 94%`}
       </section>
 
       <footer className="border-t border-slate-800 py-8 text-center text-sm text-slate-500">
-        © 2026 Metro Nexus Festival OS. AI-Based Dynamic Event Scheduling System.
+        © 2026 Orbit Event Intelligence. AI-Based Dynamic Event Scheduling System.
       </footer>
     </div>
   );
