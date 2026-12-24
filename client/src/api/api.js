@@ -198,3 +198,23 @@ export const userPortalAPI = {
   addToSchedule: (eventId) => api.post(`/user-portal/personal-schedule/${eventId}`),
   removeFromSchedule: (eventId) => api.delete(`/user-portal/personal-schedule/${eventId}`),
 };
+
+// Compatibility API for AIStudio.jsx
+export const aiFeatureAPI = {
+  chat: (question, history = []) =>
+    api.post('/ai-features/assistant/chat', {
+      question,
+      history: history.map((item) => ({
+        role: item.role,
+        content: item.text,
+      })),
+    }),
+
+  replan: (cancelledEventId) =>
+    api.post('/ai-features/replanner', {
+      cancelledEventId: cancelledEventId || null,
+    }),
+
+  translate: (data) =>
+    api.post('/ai-features/translate', data),
+};
