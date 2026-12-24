@@ -45,14 +45,51 @@ const generateText = async (prompt, options = {}) => {
   return output;
 };
 
+
 const parseJsonResponse = async (prompt, schema) => {
-  const raw = await generateText(prompt, { responseSchema: schema, temperature: 0.2 });
+  const raw = await generateText(prompt, {
+    responseSchema: schema,
+    temperature: 0.2,
+  });
+
   try {
+    // First, try parsing the complete response.
     return JSON.parse(raw);
   } catch {
-    throw new Error('AI returned an invalid structured response. Please retry.');
+    // Remove Markdown JSON code fences if Gemini returns them.
+    const cleaned = raw
+      .trim()
+      .replace(/^```(?:json)?\s*/i, '')
+      .replace(/\s*```$/, '')
+      .trim();
+
+    try {
+      return JSON.parse(cleaned);
+    } catch {
+      // Try extracting a JSON object from surrounding text.
+      const start = cleaned.indexOf('{');
+      const end = cleaned.lastIndexOf('}');
+
+      if (start !== -1 && end > start) {
+        try {
+          return JSON.parse(cleaned.slice(start, end + 1));
+        } catch {
+          // Continue to the error below.
+        }
+      }
+
+      console.error(
+        'Gemini structured response parsing failed:',
+        raw.slice(0, 500)
+      );
+
+      throw new Error(
+        'Gemini returned an invalid JSON response. Please retry.'
+      );
+    }
   }
 };
+
 
 const feedbackSchema = {
   type: 'object',
