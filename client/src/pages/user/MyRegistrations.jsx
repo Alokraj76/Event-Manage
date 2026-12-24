@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+
+import { useEffect, useState, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { registrationAPI } from '../../api/api';
 import Badge, { formatDate } from '../../components/Badge';
@@ -8,21 +9,50 @@ import EmptyState from '../../components/user/EmptyState';
 import Alert from '../../components/user/Alert';
 import Modal from '../../components/Modal';
 
+const safeDate = (value) => {
+  if (!value) return null;
+
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? null : date;
+};
+
+const displayDate = (value) => {
+  const date = safeDate(value);
+  return date ? formatDate(date) : 'Date unavailable';
+};
+
 export default function MyRegistrations() {
   const [regs, setRegs] = useState([]);
   const [filter, setFilter] = useState('all');
   const [loading, setLoading] = useState(true);
+  const [cancelling, setCancelling] = useState(false);
   const [msg, setMsg] = useState({ type: 'info', text: '' });
   const [cancelTarget, setCancelTarget] = useState(null);
 
-  const load = () => {
-    setLoading(true);
-    registrationAPI.my().then(({ data }) => setRegs(data)).finally(() => setLoading(false));
-  };
+  const load = useCallback(async () => {
+    try {
+      setLoading(true);
+      const { data } = await registrationAPI.my();
+      setRegs(Array.isArray(data) ? data : []);
+    } catch (err) {
+      console.error('Registration loading failed:', err);
+      setMsg({
+        type: 'error',
+        text: err.response?.data?.message || 'Unable to load registrations.',
+      });
+    } finally {
+      setLoading(false);
+    }
+  }, []);
 
-  useEffect(load, []);
+  useEffect(() => {
+    load();
+  }, [load]);
 
-  const filtered = filter === 'all' ? regs : regs.filter((r) => r.status === filter);
+  const filtered =
+    filter === 'all'
+      ? regs
+      : regs.filter((r) => r.status === filter);
 
   const stats = {
     all: regs.length,
@@ -33,14 +63,43 @@ export default function MyRegistrations() {
   };
 
   const handleCancel = async () => {
-    if (!cancelTarget) return;
+    if (!cancelTarget || cancelling) return;
+
+    // Current API expects the event ID. Verify this against backend routes.
+    const eventId = cancelTarget.event?._id;
+
+    if (!eventId) {
+      setMsg({
+        type: 'error',
+        text: 'Event ID is missing. Cannot cancel this registration.',
+      });
+      return;
+    }
+
     try {
-      await registrationAPI.cancel(cancelTarget.event._id);
-      setMsg({ type: 'success', text: 'Registration cancelled successfully.' });
+      setCancelling(true);
+
+      await registrationAPI.cancel(eventId);
+
+      setMsg({
+        type: 'success',
+        text: 'Registration cancelled successfully.',
+      });
+
       setCancelTarget(null);
-      load();
+      await load();
     } catch (err) {
-      setMsg({ type: 'error', text: err.response?.data?.message || 'Cancellation failed' });
+      console.error('Cancellation request failed:', err.response?.data || err);
+
+      setMsg({
+        type: 'error',
+        text:
+          err.response?.data?.message ||
+          err.message ||
+          'Cancellation failed. Please try again.',
+      });
+    } finally {
+      setCancelling(false);
     }
   };
 
@@ -50,10 +109,18 @@ export default function MyRegistrations() {
         title="My Registrations"
         subtitle="Manage your event registrations and track approval status"
         breadcrumb="Account"
-        actions={<Link to="/user/events" className="btn-primary">Browse Events</Link>}
+        actions={
+          <Link to="/user/events" className="btn-primary">
+            Browse Events
+          </Link>
+        }
       />
 
-      <Alert type={msg.type} message={msg.text} onClose={() => setMsg({ type: 'info', text: '' })} />
+      <Alert
+        type={msg.type}
+        message={msg.text}
+        onClose={() => setMsg({ type: 'info', text: '' })}
+      />
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
         {[
@@ -65,9 +132,12 @@ export default function MyRegistrations() {
         ].map((tab) => (
           <button
             key={tab.key}
+            type="button"
             onClick={() => setFilter(tab.key)}
             className={`rounded-xl border p-4 text-left transition ${
-              filter === tab.key ? 'border-brand-500/50 bg-brand-500/10' : 'border-slate-800 bg-slate-900/50 hover:border-slate-700'
+              filter === tab.key
+                ? 'border-brand-500/50 bg-brand-500/10'
+                : 'border-slate-800 bg-slate-900/50 hover:border-slate-700'
             }`}
           >
             <p className="text-2xl font-bold text-white">{tab.count}</p>
@@ -76,58 +146,147 @@ export default function MyRegistrations() {
         ))}
       </div>
 
-      {loading ? <Loading /> : filtered.length ? (
+      {loading ? (
+        <Loading />
+      ) : filtered.length ? (
         <div className="space-y-4">
-          {filtered.map((r) => (
-            <div key={r._id} className="card overflow-hidden p-0">
-              <div className="flex flex-col lg:flex-row">
-                <div className="flex items-center gap-4 border-b border-slate-800 bg-slate-800/20 p-5 lg:w-48 lg:border-b-0 lg:border-r">
-                  <div className="flex h-16 w-16 flex-col items-center justify-center rounded-xl bg-brand-600/15">
-                    <span className="text-xl font-bold text-brand-300">{new Date(r.event?.date).getDate()}</span>
-                    <span className="text-xs uppercase text-slate-500">{new Date(r.event?.date).toLocaleString('en', { month: 'short' })}</span>
-                  </div>
-                  <Badge type={r.status} className="lg:hidden">{r.status}</Badge>
-                </div>
-                <div className="flex flex-1 flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center">
-                  <div>
-                    <Link to={`/user/events/${r.event?._id}`} className="text-lg font-semibold text-white hover:text-brand-300">
-                      {r.event?.title}
-                    </Link>
-                    <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-500">
-                      <span>🕐 {r.event?.startTime} – {r.event?.endTime}</span>
-                      <span>📍 {r.event?.venue?.name}</span>
-                      <span>🏷️ {r.event?.category?.name}</span>
+          {filtered.map((r) => {
+            const eventDate = safeDate(r.event?.date);
+
+            return (
+              <div key={r._id} className="card overflow-hidden p-0">
+                <div className="flex flex-col lg:flex-row">
+                  <div className="flex items-center gap-4 border-b border-slate-800 bg-slate-800/20 p-5 lg:w-48 lg:border-b-0 lg:border-r">
+                    <div className="flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-xl bg-brand-600/15">
+                      {eventDate ? (
+                        <>
+                          <span className="text-xl font-bold text-brand-300">
+                            {eventDate.getDate()}
+                          </span>
+                          <span className="text-xs uppercase text-slate-500">
+                            {eventDate.toLocaleString('en', {
+                              month: 'short',
+                            })}
+                          </span>
+                        </>
+                      ) : (
+                        <span className="text-center text-xs text-slate-400">
+                          Date unavailable
+                        </span>
+                      )}
                     </div>
-                    <p className="mt-1 text-xs text-slate-600">Registered {formatDate(r.createdAt)}</p>
+
+                    <Badge type={r.status} className="lg:hidden">
+                      {r.status}
+                    </Badge>
                   </div>
-                  <div className="flex flex-wrap items-center gap-3">
-                    <Badge type={r.status} className="hidden lg:inline-flex">{r.status}</Badge>
-                    <Link to={`/user/events/${r.event?._id}`} className="btn-secondary text-xs">View Event</Link>
-                    {['approved', 'pending'].includes(r.status) && (
-                      <button onClick={() => setCancelTarget(r)} className="btn-danger text-xs">Cancel</button>
-                    )}
+
+                  <div className="flex min-w-0 flex-1 flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center">
+                    <div className="min-w-0">
+                      <Link
+                        to={`/user/events/${r.event?._id}`}
+                        className="text-lg font-semibold text-white hover:text-brand-300"
+                      >
+                        {r.event?.title || 'Event unavailable'}
+                      </Link>
+
+                      <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-500">
+                        <span>
+                          🕐 {r.event?.startTime || '--'} – {r.event?.endTime || '--'}
+                        </span>
+                        <span>
+                          📍 {r.event?.venue?.name || 'Venue unavailable'}
+                        </span>
+                        <span>
+                          🏷️ {r.event?.category?.name || 'Category unavailable'}
+                        </span>
+                      </div>
+
+                      <p className="mt-1 text-xs text-slate-600">
+                        Registered {displayDate(r.createdAt)}
+                      </p>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-3">
+                      <Badge type={r.status} className="hidden lg:inline-flex">
+                        {r.status}
+                      </Badge>
+
+                      {r.event?._id && (
+                        <Link
+                          to={`/user/events/${r.event._id}`}
+                          className="btn-secondary text-xs"
+                        >
+                          View Event
+                        </Link>
+                      )}
+
+                      {['approved', 'pending'].includes(r.status) && (
+                        <button
+                          type="button"
+                          onClick={() => setCancelTarget(r)}
+                          className="btn-danger text-xs"
+                        >
+                          Cancel
+                        </button>
+                      )}
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       ) : (
         <EmptyState
           icon="🎫"
           title="No registrations found"
-          description={filter === 'all' ? "You haven't registered for any events yet." : `No ${filter} registrations.`}
-          action={<Link to="/user/events" className="btn-primary">Browse Events</Link>}
+          description={
+            filter === 'all'
+              ? "You haven't registered for any events yet."
+              : `No ${filter} registrations.`
+          }
+          action={
+            <Link to="/user/events" className="btn-primary">
+              Browse Events
+            </Link>
+          }
         />
       )}
 
-      <Modal open={!!cancelTarget} onClose={() => setCancelTarget(null)} title="Cancel Registration">
+      <Modal
+        open={!!cancelTarget}
+        onClose={() => {
+          if (!cancelling) setCancelTarget(null);
+        }}
+        title="Cancel Registration"
+      >
         <p className="text-sm text-slate-400">
-          Are you sure you want to cancel your registration for <strong className="text-white">{cancelTarget?.event?.title}</strong>?
+          Are you sure you want to cancel your registration for{' '}
+          <strong className="text-white">
+            {cancelTarget?.event?.title || 'this event'}
+          </strong>
+          ?
         </p>
+
         <div className="mt-6 flex justify-end gap-3">
-          <button onClick={() => setCancelTarget(null)} className="btn-secondary">Keep Registration</button>
-          <button onClick={handleCancel} className="btn-danger">Confirm Cancel</button>
+          <button
+            type="button"
+            onClick={() => setCancelTarget(null)}
+            disabled={cancelling}
+            className="btn-secondary"
+          >
+            Keep Registration
+          </button>
+
+          <button
+            type="button"
+            onClick={handleCancel}
+            disabled={cancelling}
+            className="btn-danger"
+          >
+            {cancelling ? 'Cancelling...' : 'Confirm Cancel'}
+          </button>
         </div>
       </Modal>
     </div>
