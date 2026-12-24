@@ -2,7 +2,7 @@ import mongoose from 'mongoose';
 
 const settingsSchema = new mongoose.Schema(
   {
-    festivalName: { type: String, default: 'Metro Nexus Festival' },
+    festivalName: { type: String, default: 'Orbit Festival' },
     festivalStartDate: { type: Date },
     festivalEndDate: { type: Date },
     geminiApiKey: { type: String, default: '' },

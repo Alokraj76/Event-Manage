@@ -75,7 +75,7 @@ export const getUserStats = asyncHandler(async (req, res) => {
     personalSchedule: personalEvents.slice(0, 6),
     scheduleOverlaps: overlaps,
     festival: {
-      name: settings?.festivalName || 'Metro Nexus Festival',
+      name: settings?.festivalName || 'Orbit Festival',
       startDate: settings?.festivalStartDate,
       endDate: settings?.festivalEndDate,
     },

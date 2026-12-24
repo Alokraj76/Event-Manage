@@ -2,7 +2,7 @@ import mongoose from 'mongoose';
 
 const scheduleSchema = new mongoose.Schema(
   {
-    festivalName: { type: String, default: 'Metro Nexus Festival' },
+    festivalName: { type: String, default: 'Orbit Festival' },
     entries: [
       {
         event: { type: mongoose.Schema.Types.ObjectId, ref: 'Event' },

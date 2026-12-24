@@ -70,7 +70,7 @@ export const getUserDashboard = asyncHandler(async (req, res) => {
   res.json({
     user: { name: req.user.name, email: req.user.email, interests: req.user.interests },
     festival: {
-      name: settings?.festivalName || 'Metro Nexus Festival',
+      name: settings?.festivalName || 'Orbit Festival',
       startDate: settings?.festivalStartDate,
       endDate: settings?.festivalEndDate,
     },
