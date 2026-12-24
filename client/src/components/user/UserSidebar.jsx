@@ -11,6 +11,7 @@ const navItems = [
   { to: '/user/feedback', label: 'My Feedback', icon: '💬' },
   { to: '/user/notifications', label: 'Notifications', icon: '🔔' },
   { to: '/user/profile', label: 'Profile & Settings', icon: '⚙️' },
+  { to: '/user/ai-studio', label: 'AI Studio', icon: '🤖' },
 ];
 
 export default function UserSidebar({ open, onClose, unreadCount = 0 }) {

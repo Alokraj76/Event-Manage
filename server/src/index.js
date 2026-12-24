@@ -22,6 +22,7 @@ import feedbackRoutes from './routes/feedbackRoutes.js';
 import settingsRoutes from './routes/settingsRoutes.js';
 import reportRoutes from './routes/reportRoutes.js';
 import userPortalRoutes from './routes/userPortalRoutes.js';
+import aiFeatureRoutes from './routes/aiFeatureRoutes.js';
 
 dotenv.config();
 
@@ -64,6 +65,7 @@ app.use('/api/feedback', feedbackRoutes);
 app.use('/api/settings', settingsRoutes);
 app.use('/api/reports', reportRoutes);
 app.use('/api/user-portal', userPortalRoutes);
+app.use('/api/ai-features', aiFeatureRoutes);
 
 app.use((err, req, res, next) => {
   console.error(err);

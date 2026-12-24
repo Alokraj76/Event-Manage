@@ -19,6 +19,7 @@ const pageTitles = {
   '/admin/reports': 'Reports & Analytics',
   '/admin/feedback': 'Feedback Management',
   '/admin/settings': 'System Settings',
+  '/admin/ai-insights': 'AI Feedback Intelligence',
 };
 
 export default function AdminLayout() {

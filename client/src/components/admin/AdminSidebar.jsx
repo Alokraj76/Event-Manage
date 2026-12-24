@@ -14,6 +14,7 @@ const navGroups = [
       { to: '/admin/venues', label: 'Venues', icon: '🏛️' },
       { to: '/admin/resources', label: 'Resources', icon: '📦' },
       { to: '/admin/staff', label: 'Staff', icon: '👥' },
+      { to: '/admin/ai-insights', label: 'AI Feedback Insights', icon: '🧠' },
     ],
   },
   {

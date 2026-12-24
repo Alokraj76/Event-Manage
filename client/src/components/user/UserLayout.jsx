@@ -14,6 +14,7 @@ const pageTitles = {
   '/user/feedback': 'My Feedback',
   '/user/notifications': 'Notifications',
   '/user/profile': 'Profile & Settings',
+  '/user/ai-studio': 'AI Studio',
 };
 
 export default function UserLayout() {

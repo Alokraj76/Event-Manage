@@ -4,6 +4,15 @@ import axios from 'axios';
 //   baseURL: '/api',
 //   headers: { 'Content-Type': 'application/json' },
 // });
+// New AI modules. Reuses the existing Axios instance and JWT interceptor.
+export const aiFeaturesAPI = {
+  assistantChat: (data) => api.post('/ai-features/assistant/chat', data),
+  replan: (data = {}) => api.post('/ai-features/replanner', data),
+  translate: (data) => api.post('/ai-features/translate', data),
+  feedbackInsights: (eventId) => api.get('/ai-features/feedback-insights', {
+    params: eventId ? { eventId } : {},
+  }),
+};
 const api = axios.create({
   baseURL: `${import.meta.env.VITE_API_URL || ''}/api`,
   headers: { 'Content-Type': 'application/json' },

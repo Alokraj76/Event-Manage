@@ -34,6 +34,8 @@ import UserNotifications from './pages/user/UserNotifications';
 import Profile from './pages/user/Profile';
 import MyFeedback from './pages/user/MyFeedback';
 import PersonalSchedule from './pages/user/PersonalSchedule';
+import FeedbackInsights from './pages/admin/FeedbackInsights';
+import AIStudio from './pages/user/AIStudio';
 
 export default function App() {
   return (
@@ -49,6 +51,7 @@ export default function App() {
       <Route element={<ProtectedRoute adminOnly />}>
         <Route path="/admin" element={<AdminLayout />}>
           <Route index element={<AdminDashboard />} />
+          <Route path="ai-insights" element={<FeedbackInsights />} />
           <Route path="categories" element={<Categories />} />
           <Route path="brands" element={<Brands />} />
           <Route path="venues" element={<Venues />} />
@@ -69,6 +72,7 @@ export default function App() {
       <Route element={<ProtectedRoute />}>
         <Route path="/user" element={<UserLayout />}>
           <Route index element={<UserDashboard />} />
+          <Route path="ai-studio" element={<AIStudio />} />
           <Route path="events" element={<UserEvents />} />
           <Route path="events/:id" element={<EventDetail />} />
           <Route path="registrations" element={<MyRegistrations />} />
