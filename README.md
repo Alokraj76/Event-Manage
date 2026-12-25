@@ -1,4 +1,4 @@
-# Metro Nexus Festival OS
+# Orbit | Event Intelligence 
 
 AI-Based Dynamic Event Scheduling and Conflict Resolution System for Large-Scale Festivals — built with the MERN stack.<br/>
 
@@ -7,7 +7,7 @@ AI-Based Dynamic Event Scheduling and Conflict Resolution System for Large-Scale
 
 - **Admin Portal**: Full festival management with professional dashboard sidebar
 - **User Portal**: Event browsing, registration, personalized schedule, AI recommendations
-- **AI Scheduling**: OpenAI-powered schedule generation and conflict resolution
+- **AI Scheduling**: Gemini-powered schedule generation and conflict resolution
 - **Conflict Detection**: Timing, venue, resource, staff, and capacity conflicts
 - **Reports**: Participation, venue/resource utilization, exports to Excel
 
@@ -15,7 +15,7 @@ AI-Based Dynamic Event Scheduling and Conflict Resolution System for Large-Scale
 
 - **Frontend**: React 18, Vite, Tailwind CSS, React Router
 - **Backend**: Node.js, Express, MongoDB, Mongoose
-- **AI**: OpenAI API (with rule-based fallback)
+- **AI**: Gemini API (with rule-based fallback)
 
 ## Prerequisites
 
@@ -26,14 +26,13 @@ AI-Based Dynamic Event Scheduling and Conflict Resolution System for Large-Scale
 
 ```bash
 # Install all dependencies
+cd client
 npm install
-npm run install:all
+cd server
+npm install
 
 # Copy environment file
 copy server\.env.example server\.env
-
-# Seed database with sample data (8 categories, 8 events, etc.)
-npm run seed
 
 # Start development servers
 npm run dev
@@ -61,5 +60,4 @@ Keep `server/.env` private and never commit it to GitHub.
 | Command | Description |
 |---------|-------------|
 | `npm run dev` | Start API + client concurrently |
-| `npm run seed` | Populate database with demo data |
 | `npm run build` | Build client for production |
