@@ -220,11 +220,17 @@ export default function AdminEvents() {
 
       await load();
     } catch (err) {
-      setMsg({
-        type: 'error',
-        text: err.response?.data?.message || 'Save failed.',
-      });
-    }
+        console.error('Event Save Error:', err);
+        console.error('Server Response:', err.response?.data);
+
+        setMsg({
+          type: 'error',
+          text:
+            err.response?.data?.message ||
+            err.message ||
+            'Save failed. Check browser console.',
+        });
+      }
   };
 
   const handleReschedule = async (e) => {

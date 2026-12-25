@@ -52,18 +52,18 @@ export const getEventById = asyncHandler(async (req, res) => {
   res.json(event);
 });
 
-// Create event with optional poster upload
+// Create event with Cloudinary poster upload
 export const createEvent = asyncHandler(async (req, res) => {
   const data = { ...req.body };
 
-  // Remove any incorrect poster value coming from the frontend.
+  // Ignore any poster value sent separately by the frontend.
   delete data.poster;
 
-  // Save only the uploaded file path.
+  // Save the permanent Cloudinary image URL.
   if (req.file) {
-    data.poster = `/uploads/${req.file.filename}`;
+    data.poster = req.file.path;
   }
-
+  // console.log('Uploaded file:', req.file);
   const event = await Event.create(data);
 
   const populatedEvent = await Event.findById(event._id)
@@ -79,8 +79,9 @@ export const updateEvent = asyncHandler(async (req, res) => {
   // Preserve the existing poster if no new image is uploaded.
   delete data.poster;
 
+  // Save the new Cloudinary URL when a poster is uploaded.
   if (req.file) {
-    data.poster = `/uploads/${req.file.filename}`;
+    data.poster = req.file.path;
   }
 
   const event = await Event.findByIdAndUpdate(
@@ -100,7 +101,12 @@ export const updateEvent = asyncHandler(async (req, res) => {
 });
 
 export const deleteEvent = asyncHandler(async (req, res) => {
-  await Event.findByIdAndDelete(req.params.id);
+  const event = await Event.findByIdAndDelete(req.params.id);
+
+  if (!event) {
+    return res.status(404).json({ message: 'Event not found' });
+  }
+
   res.json({ message: 'Event deleted' });
 });
 

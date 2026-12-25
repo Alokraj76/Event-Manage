@@ -2,7 +2,8 @@ import express from 'express';
 import cors from 'cors';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import dotenv from 'dotenv';
+// import dotenv from 'dotenv';
+import 'dotenv/config';
 import { connectDB } from './config/db.js';
 import authRoutes from './routes/authRoutes.js';
 import userRoutes from './routes/userRoutes.js';
@@ -24,7 +25,7 @@ import reportRoutes from './routes/reportRoutes.js';
 import userPortalRoutes from './routes/userPortalRoutes.js';
 import aiFeatureRoutes from './routes/aiFeatureRoutes.js';
 
-dotenv.config();
+// dotenv.config();
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
