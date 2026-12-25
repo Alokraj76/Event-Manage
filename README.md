@@ -1,83 +1,197 @@
-# Metro Nexus Festival OS
+# 🚀 Orbit | Event Intelligence
 
-AI-Based Dynamic Event Scheduling and Conflict Resolution System for Large-Scale Festivals — built with the MERN stack.<br/>
-Live : https://event-manage-client.onrender.com
+**AI-Powered Smart Festival & Event Management Platform**
 
-## Features
+Orbit is a full-stack event and festival management platform designed to simplify event planning, scheduling, venue management, participant registration, and conflict resolution. It combines modern web technologies with AI-powered features to deliver a smarter and more organized event management experience.
 
-- **Admin Portal**: Full festival management with professional dashboard sidebar
-- **User Portal**: Event browsing, registration, personalized schedule, AI recommendations
-- **AI Scheduling**: OpenAI-powered schedule generation and conflict resolution
-- **Conflict Detection**: Timing, venue, resource, staff, and capacity conflicts
-- **Reports**: Participation, venue/resource utilization, exports to Excel
+---
 
-## Tech Stack
+## 🌟 Features
 
-- **Frontend**: React 18, Vite, Tailwind CSS, React Router
-- **Backend**: Node.js, Express, MongoDB, Mongoose
-- **AI**: OpenAI API (with rule-based fallback)
+### 🎯 Event Management
+- Create, update, delete, and manage events.
+- Upload and display event posters.
+- Manage event categories, venues, brands, and resources.
+- Mark events as featured.
+- Track event status and registration counts.
 
-## Prerequisites
+### 👥 User & Participant Management
+- User registration and authentication.
+- Personalized user dashboard.
+- Browse and explore upcoming events.
+- Register for events and track approval status.
+- Cancel event registrations.
+- Manage personal event schedules.
 
-- Node.js 18+
-- MongoDB running locally
+### 🤖 AI-Powered Features
+- **AI Festival Assistant:** Get intelligent answers to event-related questions.
+- **AI Schedule Replanner:** Generate alternative schedules when plans change.
+- **AI Conflict Resolution:** Identify scheduling conflicts and explore possible solutions.
+- **AI Recommendations:** Discover events based on interests.
+- **AI Feedback Insights:** Analyze participant feedback.
+- **Multilingual Translation:** Translate event-related content.
 
-## Setup
+### 📊 Admin Dashboard
+- Manage events, users, staff, venues, and resources.
+- Monitor registrations and event statistics.
+- Manage participant approvals.
+- View analytics and generate reports.
+- Monitor scheduling conflicts.
+
+### 🔔 Notifications
+- Registration notifications.
+- Event-related updates.
+- User alerts and reminders.
+
+---
+
+## 🛠️ Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | React.js, Vite, Tailwind CSS |
+| Backend | Node.js, Express.js |
+| Database | MongoDB, Mongoose |
+| Authentication | JWT |
+| AI Integration | OpenAI / AI service integrations |
+| File Upload | Multer |
+| API Communication | Axios, REST API |
+| Development Tools | VS Code, Git, GitHub |
+
+---
+
+## 🏗️ Project Architecture
+
+```text
+Orbit/
+│
+├── client/
+│   ├── public/
+│   └── src/
+│       ├── api/
+│       ├── components/
+│       ├── context/
+│       ├── pages/
+│       │   ├── admin/
+│       │   ├── auth/
+│       │   └── user/
+│       └── App.jsx
+│
+├── server/
+│   └── src/
+│       ├── config/
+│       ├── controllers/
+│       ├── middleware/
+│       ├── models/
+│       ├── routes/
+│       ├── services/
+│       └── utils/
+│
+└── README.md
+```
+
+---
+
+## ⚙️ Installation & Setup
+
+### 1. Clone the Repository
 
 ```bash
-# Install all dependencies
+git clone https://github.com/Alokraj76/Event-Manage.git
+cd Event-Manage
+```
+
+### 2. Setup Backend
+
+```bash
+cd server
 npm install
-npm run install:all
+```
 
-# Copy environment file
-copy server\.env.example server\.env
+Create a `.env` file inside the server directory:
 
-# Seed database with sample data (8 categories, 8 events, etc.)
-npm run seed
+```env
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret
+CLIENT_URL=http://localhost:5173
+```
 
-# Start development servers
+Add any additional AI provider credentials required by your configured AI services.
+
+Start the backend:
+
+```bash
 npm run dev
 ```
 
-- **Frontend**: http://localhost:5173
-- **Backend API**: http://localhost:5000
+### 3. Setup Frontend
 
-## Demo Credentials
+Open another terminal:
 
-| Role  | Email                  | Password  |
-|-------|------------------------|-----------|
-| Admin | admin@metronexus.com   | admin123  |
-| User  | sarah@example.com      | user123   |
+```bash
+cd client
+npm install
+```
 
-## Seed Data
+Create a `.env` file inside the client directory:
 
-The seed script creates:
-- 1 admin + 7 users
-- 8 event categories (Music, Dance, Drama, Technical, Sports, Food, Cultural, Art)
-- 8 brands/sponsors
-- 8 venues
-- 8 resources
-- 8 staff members
-- 8 festival events
-- Sample registrations, conflicts, notifications, feedback
+```env
+VITE_API_URL=http://localhost:5000
+```
 
-## Gemini Configuration
+Start the frontend:
 
-Add your Google Gemini API key in **Admin → Settings** or set `GEMINI_API_KEY` in `server/.env`. The backend uses `gemini-3.6-flash` by default (override with `GEMINI_MODEL`). Without a key, the system uses rule-based fallbacks.
+```bash
+npm run dev
+```
 
-### Gemini setup
-1. Copy `server/.env.example` to `server/.env`.
-2. Add your Gemini API key to `GEMINI_API_KEY`.
-3. Run `npm install --prefix server`.
-4. Run `npm run test:gemini --prefix server` to verify the API connection.
-5. Start the application with `npm run dev`.
+### 4. Open the Application
 
-Keep `server/.env` private and never commit it to GitHub.
+```text
+Frontend: http://localhost:5173
+Backend:  http://localhost:5000
+API Health: http://localhost:5000/api/health
+```
 
-## Scripts
+---
 
-| Command | Description |
-|---------|-------------|
-| `npm run dev` | Start API + client concurrently |
-| `npm run seed` | Populate database with demo data |
-| `npm run build` | Build client for production |
+## 🔐 Environment Variables
+
+Never commit your `.env` files, database credentials, API keys, or JWT secrets to GitHub.
+
+Use `.env.example` files with placeholder values for other developers.
+
+---
+
+## 🔮 Future Enhancements
+
+- Persistent cloud storage for event posters.
+- Advanced AI-based event recommendations.
+- Real-time event updates.
+- QR-based event attendance.
+- Enhanced analytics and reporting.
+- Improved mobile experience.
+
+---
+
+## 👨‍💻 Developer
+
+**Alok Raj**
+
+Full-Stack Developer | MCA Student
+
+Interested in Java, JavaScript, React, Node.js, MongoDB, and AI-powered applications.
+
+- GitHub: [@Alokraj76](https://github.com/Alokraj76)
+- Project: [Orbit – Event Intelligence](https://github.com/Alokraj76/Event-Manage)
+
+---
+
+## ⭐ Support
+
+If you find Orbit interesting, consider giving this repository a ⭐ on GitHub.
+
+**Built with passion, powered by technology, and designed to make every event smarter.**
+
+### Orbit | Event Intelligence 🚀
