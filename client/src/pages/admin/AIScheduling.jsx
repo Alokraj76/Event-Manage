@@ -84,10 +84,10 @@ export default function AIScheduling() {
       )}
 
       <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-6 font-mono text-sm">
-        <p className="text-slate-500">// AI Scheduler Console</p>
-        <pre className="mt-2 text-slate-300">{`> OpenAI integration active
+        <p className="text-slate-500">AI Scheduler Console</p>
+        <pre className="mt-2 text-slate-300">{`> Gemini integration active
 > Fallback: rule-based optimization when API key not set
-> Configure key in Settings → OpenAI API Key`}</pre>
+> Configure key in Settings → Gemini API Key`}</pre>
       </div>
     </div>
   );
